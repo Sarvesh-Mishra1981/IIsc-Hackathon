@@ -1,0 +1,82 @@
+[
+  {
+    "id": "c_ds_101",
+    "title": "Introduction to Data Science",
+    "description": "Foundational concepts for data science, covering statistics and exploratory data analysis.",
+    "skills_taught": ["Data Analysis", "Statistics", "Python"],
+    "difficulty": "Beginner",
+    "duration_hours": 10
+  },
+  {
+    "id": "c_ds_201",
+    "title": "Advanced Machine Learning",
+    "description": "Deep dive into predictive modeling, random forests, and gradient boosting.",
+    "skills_taught": ["Machine Learning", "Predictive Modeling", "Scikit-Learn"],
+    "difficulty": "Intermediate",
+    "duration_hours": 15
+  },
+  {
+    "id": "c_swe_101",
+    "title": "Software Engineering Fundamentals",
+    "description": "Basic software development principles, version control, and clean code.",
+    "skills_taught": ["Software Engineering", "Git", "Clean Code", "Python"],
+    "difficulty": "Beginner",
+    "duration_hours": 12
+  },
+  {
+    "id": "c_swe_201",
+    "title": "System Design and Architecture",
+    "description": "Architecting scalable backend systems and understanding microservices.",
+    "skills_taught": ["System Design", "Microservices", "Scalability"],
+    "difficulty": "Advanced",
+    "duration_hours": 20
+  },
+  {
+    "id": "c_cloud_101",
+    "title": "Cloud Computing Essentials",
+    "description": "Introduction to AWS, Azure, and GCP basics.",
+    "skills_taught": ["Cloud Computing", "AWS", "Infrastructure"],
+    "difficulty": "Beginner",
+    "duration_hours": 8
+  },
+  {
+    "id": "c_com_101",
+    "title": "Effective Corporate Communication",
+    "description": "Enhancing written and verbal communication in a corporate environment.",
+    "skills_taught": ["Communication", "Teamwork", "Presentation"],
+    "difficulty": "Beginner",
+    "duration_hours": 5
+  },
+  {
+    "id": "c_db_101",
+    "title": "Relational Databases and SQL",
+    "description": "Understanding database schemas, querying, and optimization.",
+    "skills_taught": ["SQL", "Databases", "PostgreSQL"],
+    "difficulty": "Intermediate",
+    "duration_hours": 10
+  },
+  {
+    "id": "c_db_201",
+    "title": "NoSQL and Big Data",
+    "description": "Handling unstructured data, MongoDB, and big data concepts.",
+    "skills_taught": ["NoSQL", "MongoDB", "Big Data", "Data Engineering"],
+    "difficulty": "Advanced",
+    "duration_hours": 12
+  },
+  {
+    "id": "c_fe_101",
+    "title": "Modern Frontend Development",
+    "description": "Building interactive UIs with React and modern CSS.",
+    "skills_taught": ["React", "JavaScript", "Frontend Development", "CSS"],
+    "difficulty": "Intermediate",
+    "duration_hours": 15
+  },
+  {
+    "id": "c_devops_101",
+    "title": "CI/CD and DevOps Practices",
+    "description": "Automating deployments, Docker, and CI/CD pipelines.",
+    "skills_taught": ["DevOps", "Docker", "CI/CD", "Automation"],
+    "difficulty": "Intermediate",
+    "duration_hours": 10
+  }
+]
