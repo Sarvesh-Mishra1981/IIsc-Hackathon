@@ -1,39 +1,64 @@
 # AI-Adaptive Onboarding Engine
 
-An AI-driven, adaptive learning engine that parses a new hire's current capabilities from their resume and dynamically maps an optimized, personalized training pathway against a target job description. The application matches identified skill gaps with a custom course catalog and provides transparent reasoning traces.
+This project analyzes a candidate resume against a target job description, estimates skill and experience levels, identifies the skill gap, and maps that gap to a grounded learning pathway using only the internal course catalog.
 
-## Minimum Required Features Implemented
-- **Intelligent Parsing**: Extracts skills and experience levels using Gemini LLM.
-- **Dynamic Mapping**: Generates a personalized learning pathway using gap analysis.
-- **Functional Interface**: A beautiful, premium React web UI allowing users to input Resume and JD, and directly visualizes their custom roadmap.
-- **Reasoning Trace**: The timeline directly explains exactly *why* a course was chosen, ensuring transparent decision-making.
+## What the app now demonstrates
 
-## Setup Instructions
+- **Intelligent parsing**: Extracts catalog-aligned skills from the resume and JD, plus inferred proficiency levels and detected years of experience when present.
+- **Dynamic mapping**: Builds a gap list from current vs target proficiency and recommends only catalog-approved courses.
+- **Functional interface**: React UI supports pasted input plus uploaded `.txt`, `.md`, `.docx`, and `.pdf` documents.
+- **Reasoning trace**: The UI shows detected evidence, gap severity, pathway rationale, and a step-by-step reasoning trace.
+
+## Honest architecture summary
+
+1. **Input handling**: The frontend accepts pasted text or uploaded files and sends a JSON payload to FastAPI.
+2. **Document parsing**: The backend decodes text, DOCX, and PDF uploads before analysis.
+3. **Skill extraction**: A deterministic parser matches skills and experience clues against the supported vocabulary derived from the course catalog.
+4. **Gap analysis**: Resume skill levels are compared against JD target levels to produce prioritized skill gaps.
+5. **Adaptive pathing**: Recommendations are selected only from `backend/catalog.json`, so no out-of-catalog courses can appear.
+
+## Running locally
 
 ### Prerequisites
-- Docker and Docker Compose installed.
-- (Optional) Google Gemini API Key. If not provided, the engine will safely fallback to a robust mock generator to demonstrate pure UI and Logic without hallucinations.
 
-### Running with Docker
+- Docker and Docker Compose, or
+- Python 3.11+ and Node 18+
 
-1. Clone the repository and navigate to the directory.
-2. If you have an API key, export it:
-   ```bash
-   export GEMINI_API_KEY="your-gemini-key"
-   ```
-3. Spin up the orchestrator:
-   ```bash
-   docker-compose up --build
-   ```
-4. The Frontend will be available at `http://localhost:5173` and the backend at `http://localhost:8000`.
+### Docker
 
-## Architecture & High-Level Logic
+```bash
+docker-compose up --build
+```
 
-1. **Backend (FastAPI)**: Receives the Resume and JD text. It loads the `catalog.json` containing predefined courses. It queries the Gemini API (or runs mock locally) asking for structured output.
-2. **Skill Gap Analysis**: The logic explicitly compares extracted user skills against JD required skills to discover the exact delta (gap).
-3. **Adaptive Pathing**: The algorithm only selects exact `course_id`s from the loaded catalog that have tags matching the identified gaps. It rigorously filters out hallucinations.
-4. **Frontend (React/Vite)**: Visually orchestrates the user experience utilizing premium aesthetics, micro-animations, and clear timeline structures to explain the engine's reasoning.
+Frontend: `http://localhost:5173`
+Backend: `http://localhost:8000`
 
-## Datasets & Models
-- **Models**: Google Gemini (`gemini-2.5-flash`) via `google-genai` library.
-- **Datasets**: Mock customized course catalog created specifically to demonstrate strict compliance and "zero hallucinations".
+### Manual setup
+
+Backend:
+
+```bash
+cd backend
+pip install -r requirements.txt
+uvicorn main:app --reload
+```
+
+Frontend:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+## Dependencies
+
+- **Backend**: FastAPI, Pydantic, PyPDF
+- **Frontend**: React, Vite, Lucide icons
+- **Catalog data**: `backend/catalog.json`
+
+## Current limitations
+
+- Skill extraction is grounded and reliable, but still vocabulary-driven. If the JD mentions skills outside the supported catalog vocabulary, they will not be mapped well.
+- PDF parsing depends on `pypdf` being installed.
+- The current codebase is deterministic-first. If you want a stronger “AI-driven” story for judging, you should layer model-based enrichment on top of the grounded pipeline instead of replacing it.

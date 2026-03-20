@@ -1,38 +1,39 @@
 # Slide 1: Solution Overview
-**Value Proposition**: Stop wasting experienced hires' time and stop overwhelming beginners. We deliver an AI-Adaptive Onboarding Engine that identifies precision skill gaps and personalizes the exact training roadmap needed for day-1 competency.
-**Problem-Solving Approach**: Use LLMs to intelligently parse unstructured Resume & JD data, compute the delta, and securely map the results to an internal course catalog with zero hallucinations.
+**Value Proposition**: Stop wasting experienced hires' time and stop overwhelming beginners. We deliver an adaptive onboarding engine that identifies role-specific skill gaps and personalizes the shortest grounded training roadmap needed for day-1 competency.
+**Problem-Solving Approach**: Parse resume and JD inputs, infer current vs target proficiency, compute the delta, and securely map that delta to an internal course catalog with zero out-of-catalog recommendations.
 
 ---
 
 # Slide 2: Architecture & Workflow
 **System Design**: 
 - **Frontend**: Premium React + Vite Single Page Application.
-- **Backend**: Python FastAPI serving as the intelligence routing layer.
-- **Data Flow**: User Input -> FastAPI -> Gemini API Structured Extraction -> Gap Analysis Engine -> Validated Catalog Cross-Reference -> JSON Output to UI.
-**UI/UX Logic**: A sleek, animated, step-by-step interface that highlights missing skills and generates a chronological learning timeline containing deep reasoning traces.
+- **Backend**: Python FastAPI serving as the parsing and pathway engine.
+- **Data Flow**: User Input / Upload -> FastAPI -> Document Parsing -> Skill Extraction -> Gap Analysis -> Catalog Cross-Reference -> JSON Output to UI.
+**UI/UX Logic**: The interface highlights extracted skills, inferred experience levels, prioritized gaps, and the recommended learning sequence with a visible reasoning trace.
 
 ---
 
 # Slide 3: Tech Stack & Models
-- **LLMs**: Google Gemini (`gemini-2.5-flash`) for rapid, high-context structured intelligence.
-- **Frameworks**: FastAPI (Backend API), Pydantic (Schema Validation), React (Frontend UI), Docker (Orchestration).
-- **Tooling**: Pytest (Verification), Vite (Bundling).
+- **Backend**: FastAPI, Pydantic, PyPDF.
+- **Frontend**: React, Vite, Lucide React.
+- **Tooling**: Pytest, Docker, Docker Compose.
 
 ---
 
 # Slide 4: Algorithms & Training
 **Skill-Extraction Logic**: 
-- Generative structured extraction parsing unstructured text into strict JSON arrays isolating `extracted_user_skills`, `extracted_jd_skills`, and `skill_gaps`.
+- Deterministic parsing matches resume/JD text against a supported skill vocabulary, then infers experience level from years and context phrases.
 **Adaptive Pathing Algorithm**: 
-- The engine iteratively matches `skill_gaps` against `skills_taught` arrays attached to each course in the internal curated catalog. 
-- It forces strict ID verification to eliminate non-catalog (hallucinated) courses, ensuring total corporate compliance.
+- The engine compares current vs target proficiency to create prioritized gaps.
+- It then matches each gap to `skills_taught` in the internal catalog and groups overlapping gaps into shared recommendations.
+- Because every recommendation is selected from `catalog.json`, the engine cannot hallucinate a course outside the approved catalog.
 
 ---
 
 # Slide 5: Datasets & Metrics
 **Datasets**: 
-- We utilized a custom-generated mock corporate `catalog.json` featuring courses spanning Data Science, SWE, Cloud, and Soft Skills to prove cross-domain scalability.
+- A custom internal `catalog.json` spanning Data Science, SWE, Cloud, and soft skills to prove cross-domain coverage.
 **Metrics for Efficiency**:
-- **Zero Hallucination Rate**: By enforcing runtime catalog filtering, hallucinated courses are immediately discarded.
-- **API Latency**: Average pathway generation time sits under 2 seconds.
-- **Product Impact**: The user interface clearly groups identical pathways into optimal chronological orders to reduce total onboarding duration by an estimated 40%.
+- **Grounding**: Recommendations are restricted to the approved course catalog.
+- **Coverage**: The system reports both mapped gaps and gaps that remain uncovered by the current catalog.
+- **Usability**: The UI supports uploads, visible gap severity, and a reasoning trace for judges.

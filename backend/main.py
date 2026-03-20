@@ -1,7 +1,12 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from models import ParseRequest, PathwayResponse
-from engine import generate_pathway
+
+try:
+    from .engine import generate_pathway_from_request
+    from .models import ParseRequest, PathwayResponse
+except ImportError:
+    from engine import generate_pathway_from_request
+    from models import ParseRequest, PathwayResponse
 
 app = FastAPI(title="AI-Adaptive Onboarding API")
 
@@ -15,7 +20,10 @@ app.add_middleware(
 
 @app.post("/api/analyze", response_model=PathwayResponse)
 def analyze_skills(request: ParseRequest):
-    return generate_pathway(request.resume_text, request.jd_text)
+    try:
+        return generate_pathway_from_request(request)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 @app.get("/api/health")
 def health_check():
